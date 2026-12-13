@@ -1,6 +1,6 @@
 {
   "name": "odyssey365",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Plan and run projects on your Odyssey60 boards from a conversation: turn notes and plans into laid-out boards, get status briefings, move tasks across lists, and brainstorm as mindmaps. Uses the Odyssey365 MCP server with your own Odyssey account.",
   "author": {
     "name": "Odyssey365",
@@ -24,7 +24,7 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Odyssey365",
+    "displayName": "Odyssey60",
     "shortDescription": "Plan projects on your boards",
     "longDescription": "Odyssey365 makes Odyssey60 (planning and recording) and Odyssey30 (reflection and sharing). Connect your Odyssey account to plan and run projects on Odyssey boards through conversation. Turn a plan or meeting notes into a board with task lists and note cards, get a briefing on what is done and what is stuck, move tasks between lists and mark them complete, and brainstorm ideas as a mindmap on the board. You can also find and manage your tasks, notes, calendar events, routines, and records. An Odyssey account is required, and the tools access only the connected user's data and boards shared with that user. Deleting items and posting board comments happen only after you confirm.",
     "developerName": "Odyssey365",

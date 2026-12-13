@@ -1,6 +1,6 @@
-# Odyssey365
+# Odyssey60
 
-![Odyssey365](assets/logo.png)
+![Odyssey60](assets/logo.png)
 
 Run your projects on [Odyssey60](https://product.odyssey365.app/) boards from a conversation. Odyssey365 makes Odyssey60 (planning and recording) and Odyssey30 (reflection and sharing). Odyssey is
 a planning and journaling app with tasks, notes, calendar, routines, and visual project boards. This
