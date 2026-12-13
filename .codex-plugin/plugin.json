@@ -1,6 +1,6 @@
 {
   "name": "odyssey365",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Plan and run projects on your Odyssey60 boards from a conversation: turn notes and plans into laid-out boards, get status briefings, move tasks across lists, and brainstorm as mindmaps. Uses the Odyssey365 MCP server with your own Odyssey account.",
   "author": {
     "name": "Odyssey365",
@@ -22,7 +22,7 @@
     "productivity"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.codex-plugin/mcp.json",
+  "mcpServers": "./.codex-plugin/openai-connector.json",
   "interface": {
     "displayName": "Odyssey60",
     "shortDescription": "Plan projects on your boards",
