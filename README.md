@@ -16,20 +16,18 @@ Use [Odyssey60](https://product.odyssey365.app/) to plan projects, look back on 
 ## Setup
 
 1. Install the plugin.
-2. Connect the **Odyssey** connector when prompted (in Claude: the plugin's **Connectors** tab) and
-   sign in with your Odyssey account. You need an Odyssey account (iOS, Android,
-   or the web).
+2. Connect the **Odyssey365** connector from the Claude Directory and sign in with your Odyssey account. You need an Odyssey account (iOS, Android, or the web).
 3. Ask about one of your boards.
 
 ## The Odyssey connector
 
-The bundled endpoint is `https://mcp-odyssey30-60.odyssey365.app/all`. Use `https://mcp-odyssey30-60.odyssey365.app/core` for a separate read-only connection. The connector signs you in through OAuth with PKCE and acts with the permissions of that account.
+This plugin works with the **Odyssey365** connector in the Claude Directory, which signs you in through OAuth with PKCE and acts with the permissions of that account.
 
 ## Data and privacy
 
 Odyssey365 operates the MCP server. It can read your personal records and boards shared with you. The full connection can also make requested changes. A board comment may notify members. Confirm destructive changes and posting before continuing.
 
-The interactive view is delivered as a sandboxed MCP App. The read-only widget at `https://mcp-odyssey30-60.odyssey365.app` uses the same table, board and list components as Odyssey60. It receives a page of display data for the connected account, without an OAuth token. Search, filters, sorting and board view apply to the displayed page. A simple preview is available when a host blocks embedded content.
+The interactive view is delivered as a sandboxed MCP App. The read-only widget uses the same table, board and list components as Odyssey60. It receives a page of display data for the connected account, without an OAuth token. Search, filters, sorting and board view apply to the displayed page. A simple preview is available when a host blocks embedded content.
 
 The dedicated web views at `https://odyssey60.odyssey365.app/embed/` use the web account. Supported paths end in `tables/`, `table/?id=…`, `todo/`, `memo/`, `projects/`, `project/?id=…` or `reports/`. The full web app may require a separate sign-in. Check the account before editing. A read-only MCP connection does not limit the permissions of a separately signed-in web session.
 
