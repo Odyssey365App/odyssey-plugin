@@ -1,6 +1,6 @@
 {
   "name": "odyssey365",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Plan projects on Odyssey60 boards, organize activity into tables with links to the original records, and open an interactive workspace in supported chats. Connect your own Odyssey account to use it.",
   "author": {
     "name": "Odyssey365",
@@ -28,7 +28,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Odyssey60",
-    "shortDescription": "Explore boards, tables and activity",
+    "shortDescription": "Boards, tables and activity",
     "longDescription": "Connect your Odyssey account to organize projects, tasks, notes, calendar events, and routines. Summarize board progress or review an activity period. Build and update tables with links to the original items. In supported chats, browse tasks, notes and board sheets, switch table views, filter and sort displayed rows, or continue in the Odyssey web app. Opening the workspace does not change your records. The connector accesses your own data and boards shared with you.",
     "developerName": "Odyssey365",
     "category": "Productivity",
