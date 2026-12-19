@@ -1,7 +1,5 @@
 # Odyssey60
 
-![Odyssey60](assets/logo.png)
-
 Use [Odyssey60](https://product.odyssey365.app/) to plan projects, look back on activity, and keep tables linked to the records behind them. The connector works with Claude, ChatGPT and Codex. Interactive screens require a host with MCP Apps support. Other clients can follow the same links to the [web app](https://odyssey60.odyssey365.app/).
 
 ## Skills
