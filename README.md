@@ -2,17 +2,14 @@
 
 ![Odyssey60](assets/logo.png)
 
-Run your projects on [Odyssey60](https://product.odyssey365.app/) boards from a conversation. Odyssey365 makes Odyssey60 (planning and recording) and Odyssey30 (reflection and sharing). Odyssey is
-a planning and journaling app with tasks, notes, calendar, routines, and visual project boards. This
-plugin pairs the Odyssey connector with skills that teach the model how to work a board well: which
-container each item belongs in, when to lay a board out, and what needs your confirmation first.
-
-It works in Claude (chat, Cowork, Claude Code) and in ChatGPT and Codex.
+Use [Odyssey60](https://product.odyssey365.app/) to plan projects, look back on activity, and keep tables linked to the records behind them. The connector works with Claude, ChatGPT and Codex. Interactive screens require a host with MCP Apps support. Other clients can follow the same links to the [web app](https://odyssey60.odyssey365.app/).
 
 ## Skills
 
 | Skill | What it does | Try |
 |---|---|---|
+| `odyssey-workspace` | Opens an interactive preview or the corresponding web destination. | "Show my Odyssey tables here." |
+| `history-tables` | Reviews a period, checks sources and updates a table without duplicating existing entries. | "Summarize my training this month and add missing sessions to my log." |
 | `board-builder` | Turns a conversation, plan, or meeting notes into a board: tasks go into lists, notes become cards laid out in a grid, grouped by sections. | "Put this launch plan on a new Odyssey board." |
 | `board-briefing` | Reads a board and reports progress per section and list, what is stuck, and the next steps. Read-only unless you ask it to post the briefing. | "Where are we on my Website Redesign board?" |
 | `board-lists` | Runs a project in its Lists view: sets up lists such as To do · Doing · Done, moves tasks between them, marks tasks complete, adds new or existing tasks to the right list, and takes items off. Boards that track progress with lists on the canvas still work. | "Set up To do / Doing / Done for my Launch project and move the three copy tasks to Done." |
@@ -28,24 +25,15 @@ It works in Claude (chat, Cowork, Claude Code) and in ChatGPT and Codex.
 
 ## The Odyssey connector
 
-- Server: `https://mcp-odyssey30-60.odyssey365.app` (remote MCP, Streamable HTTP)
-- Sign-in: OAuth 2.1 with dynamic client registration and PKCE, using the user's Odyssey account
-- Tools: read tools for tasks, notes, projects and boards, calendar events, routines, records,
-  reports, pages, and collections, plus unified search; write tools to create and update those
-  items, arrange board components, work a project's Lists view, and complete tasks and routines. Deleting items, posting comments,
-  and sending a notification to the user's own devices are marked destructive, so the client asks
-  before running them.
-- Scope: only the signed-in user's data and boards other people have shared with that user.
+The bundled endpoint is `https://mcp-odyssey30-60.odyssey365.app/all`. Use `https://mcp-odyssey30-60.odyssey365.app/core` for a separate read-only connection. The connector signs you in through OAuth with PKCE and acts with the permissions of that account.
 
 ## Data and privacy
 
-The skills are instructions only; they run no code of their own. All data goes through the Odyssey
-MCP server at `https://mcp-odyssey30-60.odyssey365.app/`, which Odyssey365 operates. After you sign in
-with OAuth, the server reads and changes only the connected account's tasks, notes, projects, and
-related items, plus boards other people have shared with that account. Board comments posted at
-your request notify the board's owner and members. Nothing is sent to any other service.
+Odyssey365 operates the MCP server. It can read your personal records and boards shared with you. The full connection can also make requested changes. A board comment may notify members. Confirm destructive changes and posting before continuing.
 
-Deleting components or items, and posting comments, happen only after you confirm.
+The interactive view is delivered as a sandboxed MCP App. The read-only widget at `https://mcp-odyssey30-60.odyssey365.app` uses the same table, board and list components as Odyssey60. It receives a page of display data for the connected account, without an OAuth token. Search, filters, sorting and board view apply to the displayed page. A simple preview is available when a host blocks embedded content.
+
+The dedicated web views at `https://odyssey60.odyssey365.app/embed/` use the web account. Supported paths end in `tables/`, `table/?id=…`, `todo/`, `memo/`, `projects/`, `project/?id=…` or `reports/`. The full web app may require a separate sign-in. Check the account before editing. A read-only MCP connection does not limit the permissions of a separately signed-in web session.
 
 - Privacy policy: https://product.odyssey365.app/privacy-policy
 - Terms of service: https://product.odyssey365.app/terms-of-service

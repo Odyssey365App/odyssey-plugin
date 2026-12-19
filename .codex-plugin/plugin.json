@@ -1,7 +1,7 @@
 {
   "name": "odyssey365",
-  "version": "1.0.8",
-  "description": "Plan and run projects on your Odyssey60 boards from a conversation: turn notes and plans into laid-out boards, get status briefings, move tasks across lists, and brainstorm as mindmaps. Uses the Odyssey365 MCP server with your own Odyssey account.",
+  "version": "1.2.0",
+  "description": "Plan projects on Odyssey60 boards, organize activity into tables with links to the original records, and open an interactive workspace in supported chats. Connect your own Odyssey account to use it.",
   "author": {
     "name": "Odyssey365",
     "url": "https://product.odyssey365.app/"
@@ -19,31 +19,34 @@
     "mindmap",
     "tasks",
     "notes",
-    "productivity"
+    "productivity",
+    "tables",
+    "activity history",
+    "retrospectives"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Odyssey60",
-    "shortDescription": "Plan projects on your boards",
-    "longDescription": "Odyssey365 makes Odyssey60 (planning and recording) and Odyssey30 (reflection and sharing). Connect your Odyssey account to plan and run projects on Odyssey boards through conversation. Turn a plan or meeting notes into a board with task lists and note cards, get a briefing on what is done and what is stuck, move tasks between lists and mark them complete, and brainstorm ideas as a mindmap on the board. You can also find and manage your tasks, notes, calendar events, routines, and records. An Odyssey account is required, and the tools access only the connected user's data and boards shared with that user. Deleting items and posting board comments happen only after you confirm.",
+    "shortDescription": "Explore boards, tables and activity",
+    "longDescription": "Connect your Odyssey account to organize projects, tasks, notes, calendar events, and routines. Summarize board progress or review an activity period. Build and update tables with links to the original items. In supported chats, browse tasks, notes and board sheets, switch table views, filter and sort displayed rows, or continue in the Odyssey web app. Opening the workspace does not change your records. The connector accesses your own data and boards shared with you.",
     "developerName": "Odyssey365",
     "category": "Productivity",
     "capabilities": [
-      "Build project boards from plans and notes",
-      "Brief board progress",
-      "Move and complete tasks across board lists",
-      "Brainstorm as a mindmap",
-      "Manage tasks, notes, and calendar events"
+      "Open interactive table previews and the Odyssey web app",
+      "Review activity and link evidence to table rows",
+      "Create project boards and brainstorm as a mindmap",
+      "Summarize boards and manage tasks across lists",
+      "Manage notes, routines and calendar events"
     ],
     "websiteURL": "https://product.odyssey365.app/",
     "supportURL": "https://product.odyssey365.app/contact",
     "privacyPolicyURL": "https://product.odyssey365.app/privacy-policy",
     "termsOfServiceURL": "https://product.odyssey365.app/terms-of-service",
     "defaultPrompt": [
-      "Put this plan on a new Odyssey board.",
+      "Show my Odyssey tables in this chat.",
       "Where are we on my Odyssey project board?",
-      "Mindmap ideas for my next project on my board."
+      "Summarize my timeline by week for the last month."
     ],
     "brandColor": "#7B2FA8",
     "brandColorDark": "#F26A5A",
@@ -84,6 +87,18 @@
               "prompt": "Show my unfinished Odyssey tasks for today.",
               "tools_triggered": "list_todos",
               "expected_behavior": "Lists only the connected account's unfinished tasks marked for today."
+            },
+            {
+              "description": "Open the tables workspace",
+              "prompt": "Show my Odyssey tables in this chat.",
+              "tools_triggered": "open_odyssey",
+              "expected_behavior": "Opens the tables view in a supported client or returns a direct Odyssey link. An empty list is valid. Changes no records."
+            },
+            {
+              "description": "Group timeline activity",
+              "prompt": "Count my timeline entries by day for the past week.",
+              "tools_triggered": "query_history",
+              "expected_behavior": "Reports daily counts or an empty period, identifying any incomplete coverage. Does not count activity logs as additional events."
             }
           ],
           "negative": [
@@ -106,11 +121,11 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Renames the board-kanban skill to board-lists for the Lists view and updates the skills to the server's current tool names: the list tools (get_lists, save_list, move_list_item, and others), delete_item for deleting a task or note, comment_on_item with itemType \"project\" for board comments, and sheetId for board sheets. The server now names pages and sheets as the app does (list_pages, get_page, save_sheet) and merges paired tools (save_routine, save_record, and others), keeping its tool set under 100. Older tool names keep working. The MCP endpoint and sign-in are unchanged.",
+        "release_notes": "Preview tables, tasks, memos, boards and reports with the same read-only views used by Odyssey60. The optional widget from https://mcp-odyssey30-60.odyssey365.app displays a limited page of results from the connected account. It receives no OAuth token. A simple preview remains available when frames are blocked. The full web app at https://odyssey60.odyssey365.app uses its own sign-in. Includes activity history, source links and duplicate checks for table updates. Keeps the same MCP endpoint and previous board skills.",
         "translations": {
           "ko-KR": {
-            "subtitle": "보드로 프로젝트를 계획하세요",
-            "description": "Odyssey 계정을 연결해 대화로 프로젝트 보드를 꾸리고 운영하세요. 계획이나 회의록을 할일 리스트와 메모 카드로 펼치고, 진행 상황을 브리핑받고, 할일을 리스트 사이로 옮기거나 완료 처리하고, 아이디어를 마인드맵으로 펼칠 수 있습니다. 할일·메모·일정·루틴·기록도 찾고 관리할 수 있습니다. Odyssey 계정이 필요하며, 도구는 연결한 계정의 자료와 그 계정에 공유된 보드에만 접근합니다. 삭제와 보드 댓글 게시는 확인을 받은 뒤에만 실행합니다."
+            "subtitle": "보드와 표로 살펴보는 활동 기록",
+            "description": "Odyssey 계정을 연결해 프로젝트 보드를 구성하고 진행 상황을 요약합니다. 할일·메모·일정·루틴과 활동 이력을 기간별로 살펴보고, 원본 항목과 연결한 표를 만들거나 갱신합니다. 지원하는 대화 화면에서 할 일, 메모, 보드 시트와 리포트를 열고 표의 보기를 바꾸거나 표시된 행을 검색·필터·정렬할 수 있습니다. 미리보기는 저장된 표를 변경하지 않습니다. 연결한 계정과 공유받은 보드의 접근 권한을 따릅니다."
           }
         }
       }
